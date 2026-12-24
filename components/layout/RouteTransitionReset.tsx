@@ -45,7 +45,7 @@ export function RouteTransitionReset() {
       raf2 = window.requestAnimationFrame(() => {
         if (isRouteChange && window.location.hash) {
           const target = document.querySelector(window.location.hash);
-          if (target) target.scrollIntoView({ behavior: "auto" });
+          if (target) target.scrollIntoView({ behavior: "smooth" });
         }
         ScrollTrigger.refresh(true);
       });

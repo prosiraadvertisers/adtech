@@ -33,7 +33,7 @@ npm run start
 - **Ecosystem Split Showcase (`components/sections/EcosystemSection.tsx`)**
   - Split matte-gray / translucent frosted-glass vertical panel overlapping the right half of the 3D circular container ring.
   - Giant vertical white `2026` watermark running down the split seam.
-  - Continuously rotating + scroll-scrubbed + interactively lockable container ring synced with the 2×2 platform grid (`doexim`, `doexim EXPO`, `doexim NETWORK`, `PROSIRA TECH`).
+  - Continuously rotating + scroll-scrubbed + interactively lockable container ring synced with the 2×2 platform grid (`doexim`, `doexim expo`, `doexim NETWORK`, `PROSIRA TECH`).
 - **What We Do (`components/sections/WhatWeDoSection.tsx`)**
   - 6-card architectural capability grid with mouse-reactive 3D tilt (`Tilt3DCard`).
 - **Our Approach (`components/sections/ApproachSection.tsx`)**

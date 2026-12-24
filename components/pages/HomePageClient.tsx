@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import type { HomePageData } from "@/types/content";
 import { fetchPageApi } from "@/lib/api";
 import { MaritimeScrollExperience } from "@/components/three/MaritimeScrollExperience";
-import { WhatWeDoSection } from "@/components/sections/WhatWeDoSection";
 import { ApproachSection } from "@/components/sections/ApproachSection";
 import { WhyProsiraSection } from "@/components/sections/WhyProsiraSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -37,7 +36,6 @@ export function HomePageClient({ initialData }: HomePageClientProps) {
         philosophy={data.philosophy}
         ecosystem={data.ecosystem}
       />
-      <WhatWeDoSection data={data.whatWeDo} />
       <ApproachSection data={data.approach} />
       <WhyProsiraSection data={data.whyProsira} />
       <FinalCtaSection data={data.finalCta} />

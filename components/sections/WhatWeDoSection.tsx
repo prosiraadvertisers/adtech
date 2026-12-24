@@ -27,7 +27,7 @@ export function WhatWeDoSection({ data }: WhatWeDoSectionProps) {
   return (
     <section
       id="what-we-do"
-      className="arch-grid relative w-full border-b border-ink/12 bg-canvas-soft py-20 lg:py-28"
+      className="arch-grid relative w-full scroll-mt-24 border-b border-ink/12 bg-canvas-soft py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12">
         {/* Section Header */}

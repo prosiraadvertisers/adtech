@@ -17,7 +17,7 @@ export const contactData: ContactPageData = {
   inquiryTypes: [
     "General Inquiry",
     "doexim Marketplace",
-    "doexim EXPO Exhibition",
+    "doexim expo Exhibition",
     "doexim NETWORK Membership",
     "Prosira Technology Collaboration",
     "Strategic Partnership",

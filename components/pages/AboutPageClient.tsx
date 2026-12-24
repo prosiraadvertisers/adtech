@@ -60,7 +60,7 @@ export function AboutPageClient({ initialData }: AboutPageClientProps) {
       </section>
 
       <CompassMapSection data={data.philosophy} />
-      <WhyProsiraSection data={data.whyProsira} />
+      {/* <WhyProsiraSection data={data.whyProsira} /> */}
       <FinalCtaSection data={data.finalCta} />
     </>
   );

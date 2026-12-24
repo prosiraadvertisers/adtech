@@ -2,7 +2,7 @@ import type { AboutPageData } from "@/types/content";
 import { homeData } from "./home";
 
 export const aboutData: AboutPageData = {
-  eyebrow: "ABOUT PROSIRA ADTECH",
+  eyebrow: "ABOUT PROSIRA ADTECH PVT. LTD.",
   code: "ABT",
   watermark: "VISION",
   headline: "Building Digital Connections for Global Trade.",

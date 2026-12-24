@@ -39,7 +39,7 @@ export function FinalCtaSection({ data }: FinalCtaSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-10 right-6 select-none font-display text-[clamp(80px,15vw,210px)] font-semibold uppercase leading-none tracking-[0.04em] text-white/[0.03]"
       >
-        2026
+        2027
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12 lg:px-12">

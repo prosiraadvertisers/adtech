@@ -11,11 +11,12 @@ export const siteConfig: SiteConfig = {
     "We are focused on developing digital platforms, technology solutions and business networks that connect the global EXIM ecosystem.",
   year: "2026",
   navLeft: [
+    
+  ],
+  navRight: [
     { label: "ABOUT US", href: "/about" },
     { label: "WHAT WE DO", href: "/services" },
     { label: "OUR ECOSYSTEM", href: "/ecosystem" },
-  ],
-  navRight: [
     { label: "OUR WORK", href: "/our-work" },
     
   ],
@@ -34,12 +35,12 @@ export const siteConfig: SiteConfig = {
   platformLinks: [
     { label: "doexim.com", href: "/ecosystem#doexim" },
     {
-      label: "doexim EXPO",
+      label: "doexim expo",
       href: "https://www.doeximexpo.com/",
       target: "_blank",
       rel: "noopener noreferrer"
     },
-    { label: "doexim NETWORK", href: "/ecosystem#doexim-network" },
+    { label: "doexim network", href: "/ecosystem#doexim-network" },
   ],
   contact: {
     email: "connect@prosira.in",

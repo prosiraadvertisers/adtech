@@ -67,11 +67,26 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
     setActiveIndex((prev) => (prev + 1) % data.platforms.length);
   };
 
+  const platformDestination = (platformId: string) => {
+    switch (platformId) {
+      case "doexim":
+        return "https://www.doexim.com/";
+      case "doexim-expo":
+        return "https://www.doeximexpo.com/";
+      case "doexim-network":
+        return "https://www.doeximnetwork.com/";
+      default:
+        return "/";
+    }
+  };
+
+  const isExternalPlatform = (platformId: string) => platformId !== "prosira-tech";
+
   return (
     <section
       id="ecosystem"
       ref={sectionRef}
-      className="matte-grain relative z-20 w-full overflow-x-clip border-b border-ink/12 bg-canvas"
+      className="matte-grain relative z-20 w-full scroll-mt-24 overflow-x-clip border-b border-ink/12 bg-canvas"
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
         {/* DEDICATED LEFT VISUAL ZONE: Rotating container ecosystem ring — ZERO text overlap! */}
@@ -136,9 +151,23 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
             </button>
 
             <div className="min-w-0 border-l border-amberx pl-3 pb-1 text-left">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
-                {activePlatform.name}
-              </p>
+              {isExternalPlatform(activePlatform.id) ? (
+                <a
+                  href={platformDestination(activePlatform.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-amberx-deep"
+                >
+                  {activePlatform.name}
+                </a>
+              ) : (
+                <Link
+                  href="/"
+                  className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-amberx-deep"
+                >
+                  {activePlatform.name}
+                </Link>
+              )}
               <p className="mt-0.5 text-xs text-ink-muted">
                 {activePlatform.subtitle}
               </p>
@@ -155,23 +184,12 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
             {data.watermarkYear}
           </div>
 
-          <div className="relative z-10 max-w-xl">
-            <h3 className="font-display text-[clamp(24px,2.8vw,38px)] font-semibold uppercase leading-[1.06] text-ink">
-              <span className="block">{data.headline}</span>
-              <span className="block">{data.subheadline}</span>
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              {data.description}
-            </p>
-          </div>
-
-          {/* Clean vertical layout on mobile, crisp 2x2 grid on tablet/desktop */}
+          {/* Direct platform navigation replaces the former card grid */}
           <div className="relative z-10 mt-8 grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2">
             {data.platforms.map((platform, idx) => {
               const isActive = idx === activeIndex;
-              return (
+              const content = (
                 <div
-                  key={platform.id}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}
                   className={`group cursor-pointer border-b py-5 transition-colors duration-300 ${
@@ -195,37 +213,27 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
                     <h4 className="font-display text-base font-semibold uppercase tracking-[0.04em] text-ink">
                       {platform.name}
                     </h4>
-                    <Link
-                      href={platform.href}
-                      aria-label={`Explore ${platform.name}`}
-                      className="text-ink/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amberx-deep"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                    <ArrowUpRight className="h-4 w-4 text-ink/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amberx-deep" />
                   </div>
-
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-                    {platform.subtitle}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                    {platform.description}
-                  </p>
                 </div>
               );
-            })}
-          </div>
 
-          <div className="relative z-10 mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <p className="max-w-sm text-[11px] leading-relaxed text-ink/60">
-              {data.footnote}
-            </p>
-            <Link
-              href="/ecosystem"
-              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-amberx-deep"
-            >
-              <span>Explore All Platforms</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+              return isExternalPlatform(platform.id) ? (
+                <a
+                  key={platform.id}
+                  href={platformDestination(platform.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${platform.name}`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <Link key={platform.id} href="/" aria-label="Open Prosira homepage">
+                  {content}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>

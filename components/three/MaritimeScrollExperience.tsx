@@ -5,7 +5,14 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, LockOpen, Move3d, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  ArrowUpRight,
+  LockOpen,
+  Move3d,
+  RotateCcw,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import type {
   CompassBearing,
   EcosystemContent,
@@ -22,7 +29,7 @@ gsap.registerPlugin(ScrollTrigger);
 const ContainerShip3D = dynamic(
   () =>
     import("@/components/three/ContainerShip3D").then((m) => m.ContainerShip3D),
-  { ssr: false }
+  { ssr: false },
 );
 
 interface MaritimeScrollExperienceProps {
@@ -54,11 +61,16 @@ export function MaritimeScrollExperience({
 
   const [stageIndex, setStageIndex] = useState<0 | 1 | 2>(0);
   const [scrollPct, setScrollPct] = useState(0);
-  const [activeCardinal, setActiveCardinal] = useState<"N" | "E" | "S" | "W">("N");
+  const [activeCardinal, setActiveCardinal] = useState<"N" | "E" | "S" | "W">(
+    "N",
+  );
   const [headingDeg, setHeadingDeg] = useState(0);
   const [shipHeadingTarget, setShipHeadingTarget] = useState(0);
   const [shipHeadingTrigger, setShipHeadingTrigger] = useState(0);
-  const [shipZoomToken, setShipZoomToken] = useState<{ dir: -1 | 1; seq: number }>({
+  const [shipZoomToken, setShipZoomToken] = useState<{
+    dir: -1 | 1;
+    seq: number;
+  }>({
     dir: 1,
     seq: 0,
   });
@@ -198,7 +210,7 @@ export function MaritimeScrollExperience({
         metrics.heroStartScale = Math.min(
           0.95,
           (contentHalfW * 0.44) / 2.55,
-          (halfH * 0.72) / 3.4
+          (halfH * 0.72) / 3.4,
         );
 
         // Chapter 3: Ecosystem ring centered strictly between "OUR ECOSYSTEM" and "BRG"
@@ -217,7 +229,8 @@ export function MaritimeScrollExperience({
       } else {
         // Tablet & Mobile portrait: strict vertical bands so visuals NEVER collide with copy or Navbar!
         // Chapter 1: Copy sits cleanly at top (below navbar), container occupies lower open band above footer bar
-        const heroTopStartFrac = vw >= 640 && h >= 820 ? 0.44 : h < 660 ? 0.6 : 0.55;
+        const heroTopStartFrac =
+          vw >= 640 && h >= 820 ? 0.44 : h < 660 ? 0.6 : 0.55;
         const heroBottomPadFrac = 0.085;
         const hBandTop = halfH * (1 - 2 * heroTopStartFrac);
         const hBandBottom = -halfH * (1 - 2 * heroBottomPadFrac);
@@ -227,7 +240,7 @@ export function MaritimeScrollExperience({
         metrics.heroStartScale = Math.min(
           0.62,
           (halfW * 0.78) / 2.55,
-          (hBandH * 0.94) / 6.8
+          (hBandH * 0.94) / 6.8,
         );
 
         // Chapter 3: Navbar (~72px) -> open visual band -> bottom frosted glass panel (max 54svh)
@@ -241,7 +254,7 @@ export function MaritimeScrollExperience({
         metrics.ecoScale = Math.min(
           0.46,
           (halfW * 1.76) / 6.1,
-          (eBandH * 0.9) / 6.1
+          (eBandH * 0.9) / 6.1,
         );
 
         metrics.shipScale = Math.min(0.76, (halfW * 1.45) / 3.8);
@@ -330,12 +343,14 @@ export function MaritimeScrollExperience({
         heroGroup.rotation.set(
           st.heroRotX + py * 0.07,
           st.heroRotY + px * 0.12,
-          st.heroRotZ
+          st.heroRotZ,
         );
         heroAssetMat.opacity = st.heroOpacity;
         heroShadowMat.opacity = st.heroOpacity * 0.44;
         heroGlowMats.forEach((m, i) => {
-          const pulse = prefersReduced ? 1 : 0.92 + Math.sin(timeSec * 2.1 + i * 1.4) * 0.1;
+          const pulse = prefersReduced
+            ? 1
+            : 0.92 + Math.sin(timeSec * 2.1 + i * 1.4) * 0.1;
           m.opacity = st.heroOpacity * st.heroGlow * pulse;
         });
         heroSideFrame.rotation.z = p * 0.35;
@@ -381,7 +396,7 @@ export function MaritimeScrollExperience({
         ecosystemGroup.position.set(
           metrics.ecoX,
           metrics.ecoY + st.ecoSlideY,
-          0
+          0,
         );
 
         ecoYawCurrentRef.current +=
@@ -391,12 +406,13 @@ export function MaritimeScrollExperience({
         ringAssetPivot.rotation.set(
           st.ringRotX + py * 0.06,
           px * 0.08,
-          st.ringRotZ + ecoYawCurrentRef.current
+          st.ringRotZ + ecoYawCurrentRef.current,
         );
         ringAssetMat.opacity = st.ecoOpacity;
         ringShadowMat.opacity = st.ecoOpacity * 0.42;
         ringCoreGlowMat.opacity =
-          st.ecoOpacity * (prefersReduced ? 0.65 : 0.65 + Math.sin(timeSec * 2.0) * 0.1);
+          st.ecoOpacity *
+          (prefersReduced ? 0.65 : 0.65 + Math.sin(timeSec * 2.0) * 0.1);
       }
 
       renderer.render(scene, camera);
@@ -407,13 +423,21 @@ export function MaritimeScrollExperience({
 
     const ctx = gsap.context(() => {
       const isDesktopInit = window.innerWidth >= 1024;
-      gsap.set(heroOverlayRef.current, { opacity: 1, y: 0, pointerEvents: "auto" });
-      gsap.set(shipOverlayRef.current, { opacity: 0, y: 32, pointerEvents: "none" });
+      gsap.set(heroOverlayRef.current, {
+        opacity: 1,
+        y: 0,
+        pointerEvents: "auto",
+      });
+      gsap.set(shipOverlayRef.current, {
+        autoAlpha: 0,
+        y: 32,
+        pointerEvents: "none",
+      });
       gsap.set(
         ecoOverlayRef.current,
         isDesktopInit
-          ? { opacity: 0, x: 42, y: 0, pointerEvents: "none" }
-          : { opacity: 0, x: 0, y: 28, pointerEvents: "none" }
+          ? { autoAlpha: 0, x: 42, y: 0, pointerEvents: "none" }
+          : { autoAlpha: 0, x: 0, y: 28, pointerEvents: "none" },
       );
 
       const tl = gsap.timeline({
@@ -459,7 +483,7 @@ export function MaritimeScrollExperience({
           camY: 2.0,
           camZ: 8.8,
         },
-        0.0
+        0.0,
       );
 
       if (heroOverlayRef.current) {
@@ -472,7 +496,7 @@ export function MaritimeScrollExperience({
             pointerEvents: "none",
             ease: "power2.in",
           },
-          0.14
+          0.14,
         );
       }
 
@@ -491,7 +515,7 @@ export function MaritimeScrollExperience({
           lookY: -0.2,
           lookZ: -0.2,
         },
-        0.19
+        0.19,
       );
 
       // =====================================================================
@@ -507,7 +531,7 @@ export function MaritimeScrollExperience({
           compassOpacity: 1,
           ease: "power2.out",
         },
-        0.26
+        0.26,
       );
 
       tl.to(
@@ -519,22 +543,22 @@ export function MaritimeScrollExperience({
           shipRoll: 0.03,
           ease: "power3.out",
         },
-        0.27
+        0.27,
       );
 
       if (shipOverlayRef.current) {
         tl.fromTo(
           shipOverlayRef.current,
-          { opacity: 0, y: 32 },
+          { autoAlpha: 0, y: 32 },
           {
             duration: 0.12,
-            opacity: 1,
+            autoAlpha: 1,
             y: 0,
             pointerEvents: "auto",
             immediateRender: false,
             ease: "power2.out",
           },
-          0.34
+          0.34,
         );
       }
 
@@ -549,7 +573,7 @@ export function MaritimeScrollExperience({
           camZ: 6.2,
           ease: "none",
         },
-        0.48
+        0.48,
       );
 
       if (shipOverlayRef.current) {
@@ -557,12 +581,12 @@ export function MaritimeScrollExperience({
           shipOverlayRef.current,
           {
             duration: 0.1,
-            opacity: 0,
+            autoAlpha: 0,
             y: -32,
             pointerEvents: "none",
             ease: "power2.in",
           },
-          0.6
+          0.6,
         );
       }
 
@@ -586,7 +610,7 @@ export function MaritimeScrollExperience({
           lookZ: 0,
           ease: "power2.inOut",
         },
-        0.61
+        0.61,
       );
 
       tl.to(
@@ -598,7 +622,7 @@ export function MaritimeScrollExperience({
           ringScaleMul: 1.0,
           ease: "power3.out",
         },
-        0.66
+        0.66,
       );
 
       // Smooth, decisive pure 3D rotation of the container ring strictly tied to scroll!
@@ -610,24 +634,26 @@ export function MaritimeScrollExperience({
           ringRotX: 0.08,
           ease: "none",
         },
-        0.7
+        0.7,
       );
 
       if (ecoOverlayRef.current) {
         const isDesktopNow = window.innerWidth >= 1024;
         tl.fromTo(
           ecoOverlayRef.current,
-          isDesktopNow ? { opacity: 0, x: 42, y: 0 } : { opacity: 0, x: 0, y: 28 },
+          isDesktopNow
+            ? { autoAlpha: 0, x: 42, y: 0 }
+            : { autoAlpha: 0, x: 0, y: 28 },
           {
             duration: 0.14,
-            opacity: 1,
+            autoAlpha: 1,
             x: 0,
             y: 0,
             pointerEvents: "auto",
             immediateRender: false,
             ease: "power2.out",
           },
-          0.7
+          0.7,
         );
       }
 
@@ -685,7 +711,13 @@ export function MaritimeScrollExperience({
       setHeadingDeg(deg);
     }
     const nextCardinal: "N" | "E" | "S" | "W" =
-      deg >= 315 || deg < 45 ? "N" : deg >= 45 && deg < 135 ? "E" : deg >= 135 && deg < 225 ? "S" : "W";
+      deg >= 315 || deg < 45
+        ? "N"
+        : deg >= 45 && deg < 135
+          ? "E"
+          : deg >= 135 && deg < 225
+            ? "S"
+            : "W";
     if (nextCardinal !== lastCardinalRef.current) {
       lastCardinalRef.current = nextCardinal;
       setActiveCardinal(nextCardinal);
@@ -710,7 +742,7 @@ export function MaritimeScrollExperience({
     const docTop = window.scrollY + rect.top;
     const maxScroll = Math.max(
       0,
-      trackRef.current.offsetHeight - window.innerHeight
+      trackRef.current.offsetHeight - window.innerHeight,
     );
     window.scrollTo({
       top: docTop + maxScroll * fraction,
@@ -752,8 +784,8 @@ export function MaritimeScrollExperience({
                 stageIndex === 0
                   ? "/assets/containers-stack.png"
                   : stageIndex === 1
-                  ? "/assets/ship.png"
-                  : "/assets/containers-ring.png"
+                    ? "/assets/ship.png"
+                    : "/assets/containers-ring.png"
               }
               alt="Prosira 3D trade showcase"
               className="max-h-[70vh] w-auto object-contain"
@@ -798,10 +830,7 @@ export function MaritimeScrollExperience({
         </div>
 
         {/* CHAPTER 1 OVERLAY: HERO — aligned on both sides to Navbar container */}
-        <div
-          ref={heroOverlayRef}
-          className="absolute inset-0 z-20"
-        >
+        <div ref={heroOverlayRef} className="absolute inset-0 z-20">
           <div className="relative mx-auto flex h-full w-full max-w-[1600px] flex-col justify-between px-4 pb-4 pt-20 sm:px-8 sm:pb-7 sm:pt-24 lg:px-12 lg:pb-10">
             <div
               aria-hidden="true"
@@ -852,20 +881,20 @@ export function MaritimeScrollExperience({
 
             <div className="relative z-10 mt-auto flex w-full flex-wrap items-end justify-between gap-2 border-t border-ink/12 pt-2.5 sm:pt-3 lg:pt-4">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink sm:text-[10px] sm:tracking-[0.16em]">
-                DIGITAL TRADE <span className="mx-1 text-amberx">|</span> GLOBAL CONNECTIVITY{" "}
-                <span className="hidden sm:inline">
-                  <span className="mx-1 text-amberx">|</span> EXIM TECH
+                <span className="!cursor-default pointer-events-none">
+                  DIGITAL TRADE <span className="mx-1 text-amberx">|</span> GLOBAL
+                  CONNECTIVITY{" "}
+                  <span className="hidden sm:inline">
+                    <span className="mx-1 text-amberx">|</span> EXIM TECH
+                  </span>
                 </span>
               </p>
-              <button
-                type="button"
-                onClick={() => scrollToChapter(0.48)}
-                className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted hover:text-ink sm:inline-flex"
-              >
+
+              <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted sm:inline-flex">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amberx" />
                 Scroll
-              </button>
-            </div>
+              </span>
+            </div>  
           </div>
         </div>
 
@@ -977,7 +1006,11 @@ export function MaritimeScrollExperience({
                   <button
                     type="button"
                     onClick={() => setShipTouchOrbit((prev) => !prev)}
-                    aria-label={shipTouchOrbit ? "Unlock page scroll" : "Enable 3D orbit controls"}
+                    aria-label={
+                      shipTouchOrbit
+                        ? "Unlock page scroll"
+                        : "Enable 3D orbit controls"
+                    }
                     className={`inline-flex h-6 items-center gap-1.5 rounded-[2px] border px-2.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] backdrop-blur-sm transition-colors ${
                       shipTouchOrbit
                         ? "border-amberx bg-amberx text-ink"
@@ -1000,7 +1033,9 @@ export function MaritimeScrollExperience({
                 <div className="inline-flex items-center overflow-hidden rounded-[2px] border border-ink/15 bg-white/85 backdrop-blur-sm">
                   <button
                     type="button"
-                    onClick={() => setShipZoomToken((t) => ({ dir: -1, seq: t.seq + 1 }))}
+                    onClick={() =>
+                      setShipZoomToken((t) => ({ dir: -1, seq: t.seq + 1 }))
+                    }
                     aria-label="Zoom in 3D ship"
                     className="flex h-6 w-6 items-center justify-center border-r border-ink/10 text-ink transition-colors hover:bg-amberx hover:text-ink"
                   >
@@ -1008,7 +1043,9 @@ export function MaritimeScrollExperience({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setShipZoomToken((t) => ({ dir: 1, seq: t.seq + 1 }))}
+                    onClick={() =>
+                      setShipZoomToken((t) => ({ dir: 1, seq: t.seq + 1 }))
+                    }
                     aria-label="Zoom out 3D ship"
                     className="flex h-6 w-6 items-center justify-center text-ink transition-colors hover:bg-amberx hover:text-ink"
                   >
@@ -1027,41 +1064,43 @@ export function MaritimeScrollExperience({
               </div>
 
               <div className="pointer-events-auto grid grid-cols-1 gap-2.5 border border-ink/12 bg-canvas/90 p-3 backdrop-blur-md sm:grid-cols-12 sm:gap-4 sm:p-5">
-              <div className="flex flex-col justify-between border-l-2 border-amberx pl-3 sm:col-span-5 sm:pl-3.5">
-                <div>
-                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-amberx-deep sm:text-[10px] sm:tracking-[0.18em]">
-                    {activeInfo.label}
-                  </p>
-                  <p className="mt-0.5 font-display text-sm font-semibold text-ink sm:text-lg">
-                    {activeInfo.title}
-                  </p>
-                  <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-muted sm:line-clamp-none sm:text-xs">
-                    {activeInfo.summary}
+                <div className="flex flex-col justify-between border-l-2 border-amberx pl-3 sm:col-span-5 sm:pl-3.5">
+                  <div>
+                    <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-amberx-deep sm:text-[10px] sm:tracking-[0.18em]">
+                      {activeInfo.label}
+                    </p>
+                    <p className="mt-0.5 font-display text-sm font-semibold text-ink sm:text-lg">
+                      {activeInfo.title}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-muted sm:line-clamp-none sm:text-xs">
+                      {activeInfo.summary}
+                    </p>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5 md:hidden">
+                    {philosophy.bearings.map((b) => (
+                      <button
+                        key={b.cardinal}
+                        type="button"
+                        onClick={() => steerToBearing(b)}
+                        className={`h-7 w-7 rounded-[2px] border font-mono text-[10px] font-medium ${
+                          activeCardinal === b.cardinal
+                            ? "border-ink bg-ink text-amberx"
+                            : "border-ink/20 text-ink/70"
+                        }`}
+                      >
+                        {b.cardinal}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="hidden items-center sm:col-span-7 sm:flex">
+                  <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
+                    <strong className="font-semibold text-ink">
+                      {philosophy.title}
+                    </strong>{" "}
+                    {philosophy.paragraphs[0]}
                   </p>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-1.5 md:hidden">
-                  {philosophy.bearings.map((b) => (
-                    <button
-                      key={b.cardinal}
-                      type="button"
-                      onClick={() => steerToBearing(b)}
-                      className={`h-7 w-7 rounded-[2px] border font-mono text-[10px] font-medium ${
-                        activeCardinal === b.cardinal
-                          ? "border-ink bg-ink text-amberx"
-                          : "border-ink/20 text-ink/70"
-                      }`}
-                    >
-                      {b.cardinal}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="hidden items-center sm:col-span-7 sm:flex">
-                <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
-                  <strong className="font-semibold text-ink">{philosophy.title}</strong>{" "}
-                  {philosophy.paragraphs[0]}
-                </p>
-              </div>
               </div>
             </div>
           </div>
@@ -1069,8 +1108,9 @@ export function MaritimeScrollExperience({
 
         {/* CHAPTER 3 OVERLAY: STRICT SPLIT LAYOUT — ALIGNED TO NAVBAR LOGO ACROSS ALL SCREENS */}
         <div
+          id="ecosystem"
           ref={ecoOverlayRef}
-          className="pointer-events-none absolute inset-0 z-20 opacity-0"
+          className="pointer-events-none absolute inset-0 z-20 scroll-mt-24 opacity-0"
         >
           {/* Full-bleed frosted glass backdrop for right half on desktop */}
           <div
@@ -1101,7 +1141,9 @@ export function MaritimeScrollExperience({
                 <button
                   type="button"
                   onClick={() =>
-                    selectEcosystem((activeEcoIdx + 1) % ecosystem.platforms.length)
+                    selectEcosystem(
+                      (activeEcoIdx + 1) % ecosystem.platforms.length,
+                    )
                   }
                   className="group text-left focus:outline-none"
                 >
@@ -1144,7 +1186,9 @@ export function MaritimeScrollExperience({
                       onMouseEnter={() => selectEcosystem(idx)}
                       onClick={() => selectEcosystem(idx)}
                       className={`group min-w-0 cursor-pointer border-b py-2 transition-colors sm:py-3 lg:py-3.5 ${
-                        isActive ? "border-amberx" : "border-ink/15 hover:border-ink/40"
+                        isActive
+                          ? "border-amberx"
+                          : "border-ink/15 hover:border-ink/40"
                       }`}
                     >
                       <div className="flex items-baseline justify-between gap-2">
@@ -1187,7 +1231,7 @@ export function MaritimeScrollExperience({
                   href="/ecosystem"
                   className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-amberx-deep"
                 >
-                  <span>Explore All Platforms</span>
+                  {/* <span>Explore All Platforms</span> */}
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                 </Link>
               </div>

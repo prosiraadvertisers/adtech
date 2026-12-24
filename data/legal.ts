@@ -20,7 +20,7 @@ export const privacyData: LegalPageData = {
       index: "02",
       heading: "How We Use Information",
       body: [
-        "Information shared with Prosira Adtech Pvt. Ltd. is used to respond to your inquiries, share relevant details about doexim, doexim EXPO, doexim NETWORK, and Prosira Technology, and improve our digital platforms.",
+        "Information shared with Prosira Adtech Pvt. Ltd. is used to respond to your inquiries, share relevant details about doexim, doexim expo, doexim NETWORK, and Prosira Technology, and improve our digital platforms.",
         "We do not sell personal contact details to third-party data brokers.",
       ],
     },
@@ -53,7 +53,7 @@ export const termsData: LegalPageData = {
       index: "01",
       heading: "Use of Website",
       body: [
-        "This website presents corporate information regarding Prosira Adtech Pvt. Ltd. and its ecosystem initiatives including doexim, doexim EXPO, doexim NETWORK, and Prosira Technology.",
+        "This website presents corporate information regarding Prosira Adtech Pvt. Ltd. and its ecosystem initiatives including doexim, doexim expo, doexim NETWORK, and Prosira Technology.",
         "You agree to use this website solely for lawful business discovery and informational purposes.",
       ],
     },

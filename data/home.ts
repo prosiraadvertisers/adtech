@@ -7,7 +7,7 @@ import type { HomePageData } from "@/types/content";
 export const homeData: HomePageData = {
   hero: {
     watermark: "PROSIRA",
-    sideLabel: "DIGITAL TRADE\nECOSYSTEM\nSERVICES",
+    sideLabel: "DIGITAL\nTRADE ECOSYSTEM\nSERVICES",
     eyebrow: "PROSIRA ADTECH PVT. LTD.",
     headline: "TRADE, REIMAGINED.",
     subheadline: "Make Every Trade Connection Count.",
@@ -15,8 +15,8 @@ export const homeData: HomePageData = {
       "Prosira Adtech Pvt. Ltd. is building a connected digital ecosystem that empowers importers, exporters, manufacturers, suppliers and global businesses to discover opportunities, build relationships and grow beyond borders.",
       "We bring together technology, digital platforms and business networks to make global trade more accessible, connected and efficient.",
     ],
-    primaryCta: { label: "Discover Prosira", href: "/about" },
-    secondaryCta: { label: "Explore Our Ecosystem", href: "#ecosystem" },
+    primaryCta: { label: "Discover", href: "/services#what-we-do" },
+    secondaryCta: { label: "Explore Our System", href: "#ecosystem" },
     metaRowLabel: "CORE PILLARS",
     metaColumns: [
       ["DIGITAL TRADE", "IMPORTERS & EXPORTERS", "MANUFACTURERS"],
@@ -37,32 +37,34 @@ export const homeData: HomePageData = {
     bearings: [
       {
         cardinal: "N",
-        angle: 0,
-        label: "NORTH · VISION",
-        title: "Digital-First Ecosystem",
-        summary: "Building a borderless digital trade environment for modern EXIM growth.",
-      },
-      {
-        cardinal: "E",
         angle: 90,
         label: "EAST · MARKETS",
         title: "Global Discovery",
         summary: "Connecting buyers, sellers, and suppliers across emerging and established corridors.",
       },
       {
-        cardinal: "S",
-        angle: 180,
-        label: "SOUTH · TRUST",
-        title: "Lasting Relationships",
-        summary: "Trade grows stronger when businesses form transparent, long-term partnerships.",
+        cardinal: "E",
+        angle: 0,
+        label: "NORTH · VISION",
+        title: "Digital-First Ecosystem",
+        summary: "Building a borderless digital trade environment for modern EXIM growth.",
       },
       {
-        cardinal: "W",
+        cardinal: "S",
         angle: 270,
         label: "WEST · TECH",
         title: "Simplified Connections",
         summary: "Applying technology to remove friction and unlock smarter trade workflows.",
       },
+      
+      {
+        cardinal: "W",
+        angle: 180,
+        label: "SOUTH · TRUST",
+        title: "Lasting Relationships",
+        summary: "Trade grows stronger when businesses form transparent, long-term partnerships.",
+      },
+      
     ],
   },
 
@@ -81,7 +83,7 @@ export const homeData: HomePageData = {
       {
         index: "01",
         id: "doexim",
-        name: "doexim",
+        name: "Doexim.com",
         subtitle: "Digital Trade Marketplace",
         shortTitle: "DIGITAL TRADE\nMARKETPLACE",
         description:
@@ -94,7 +96,7 @@ export const homeData: HomePageData = {
       {
         index: "02",
         id: "doexim-expo",
-        name: "doexim EXPO",
+        name: "Doexim Expo",
         subtitle: "Business Exhibition Platform",
         shortTitle: "BUSINESS EXHIBITION\nPLATFORM",
         description:
@@ -107,7 +109,7 @@ export const homeData: HomePageData = {
       {
         index: "03",
         id: "doexim-network",
-        name: "doexim NETWORK",
+        name: "Doexim Network",
         subtitle: "Global Business Network",
         shortTitle: "GLOBAL BUSINESS\nNETWORK",
         description:
@@ -120,7 +122,7 @@ export const homeData: HomePageData = {
       {
         index: "04",
         id: "prosira-tech",
-        name: "PROSIRA TECH",
+        name: "Prosira Tech",
         subtitle: "Digital Innovation",
         shortTitle: "DIGITAL\nINNOVATION",
         description:

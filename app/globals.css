@@ -18,6 +18,7 @@ html {
   background-color: var(--canvas);
   color: var(--ink);
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {

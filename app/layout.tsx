@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   keywords: [
     "Prosira Adtech",
     "doexim",
-    "doexim EXPO",
+    "doexim expo",
     "doexim NETWORK",
     "Global Trade",
     "EXIM Ecosystem",
