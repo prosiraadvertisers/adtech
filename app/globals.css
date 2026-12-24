@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #e5e7e9;
+  --canvas-soft: #eceeef;
+  --canvas-deep: #dcdee1;
+  --canvas-dark: #141517;
+  --ink: #141517;
+  --ink-muted: #545860;
+  --ink-line: rgba(20, 21, 23, 0.12);
+  --amber: #f59b14;
+  --amber-bright: #ffa928;
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle architectural concrete / paper micro-grid */
+.arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 21, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 21, 23, 0.035) 1px, transparent 1px);
+  background-size: clamp(96px, 12vw, 180px) clamp(96px, 12vw, 180px);
+}
+
+/* Faint maritime lat/lon chart grid overlay for the topographic map */
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 21, 23, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 21, 23, 0.08) 1px, transparent 1px);
+  background-size: 16.666% 20%;
+}
+
+/* Frosted architectural glass divider with guaranteed text legibility */
+.frosted-pane {
+  background: linear-gradient(
+    180deg,
+    rgba(240, 242, 244, 0.92) 0%,
+    rgba(233, 235, 238, 0.89) 55%,
+    rgba(229, 231, 234, 0.94) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Subtle matte noise texture without external images */
+.matte-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(20, 21, 23, 0.85) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Vertical giant ghost watermark (like "2025" in reference video) */
+.vertical-watermark {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 3D stage perspective helper */
+.stage-3d {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* Soft amber door light glow */
+.amber-bloom {
+  background: radial-gradient(
+    circle,
+    rgba(255, 168, 38, 0.42) 0%,
+    rgba(245, 155, 20, 0.16) 40%,
+    rgba(245, 155, 20, 0) 72%
+  );
+  filter: blur(22px);
+}
+
+/* Glitch scan-line slice animation for hero display code (echoing video 00:00.500) */
+@keyframes glitchSlice {
+  0%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+  20% {
+    clip-path: inset(12% 0 58% 0);
+    transform: translateX(-3px);
+  }
+  40% {
+    clip-path: inset(48% 0 22% 0);
+    transform: translateX(3px);
+  }
+  60% {
+    clip-path: inset(72% 0 8% 0);
+    transform: translateX(-2px);
+  }
+  80% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+}
+
+.glitch-hover:hover {
+  animation: glitchSlice 0.42s steps(2, end) 1;
+}
+
+/* Selection color */
+::selection {
+  background: #f59b14;
+  color: #141517;
+}
+
+/* Respect user reduced-motion preferences across continuous CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-floatSlow,
+  .animate-amberPulse,
+  .animate-slowSpin {
+    animation: none !important;
+  }
+}
