@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Clock, Compass, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ContactPageData } from "@/types/content";
 import { fetchPageApi } from "@/lib/api";
 import { PageHeaderBanner } from "@/components/ui/PageHeaderBanner";
@@ -34,9 +34,9 @@ export function ContactPageClient({ initialData }: ContactPageClientProps) {
       />
 
       <section className="arch-grid relative border-b border-ink/12 bg-canvas-soft py-14 lg:py-24">
-<div className="mx-auto max-w-[1000px] px-4 sm:px-8 lg:px-12">          {/* Left Office Details */}
-          <div className="min-w-0 space-y-6 lg:col-span-5">
-            <div className="border border-ink/12 bg-white/65 p-5 backdrop-blur-sm sm:p-7">
+        <div className="mx-auto max-w-[1100px] px-4 sm:px-8 lg:px-12">
+          <div className="grid border border-ink/12 bg-white/65 backdrop-blur-sm lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="min-w-0 p-5 sm:p-7">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-amberx-deep">
                 {data.cityCode}
               </p>
@@ -91,31 +91,20 @@ export function ContactPageClient({ initialData }: ContactPageClientProps) {
                     <span className="break-words text-ink">{data.businessHours}</span>
                   </div>
                 </li>
-                <li className="flex min-w-0 items-start gap-3">
-                  {/* <Compass className="mt-0.5 h-4 w-4 shrink-0 text-amberx-deep" /> */}
-                  <div className="min-w-0">
-                    {/* <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-ink/50">
-                      Coordinates
-                    </span>
-                    <span className="break-words font-mono text-xs text-ink">
-                      {data.coordinates}
-                    </span> */}
-                  </div>
-                </li>
               </ul>
             </div>
 
-            {/* Cohesive 3D Hub visual */}
-            <div className="overflow-hidden border border-ink/12 bg-[#EAECEF] p-4">
-              <img
-                src="/assets/trade-hub.jpg"
-                alt="Prosira Adtech modular trade hub"
-                className="h-auto w-full object-contain mix-blend-multiply"
+            <div className="min-h-[380px] border-t border-ink/12 lg:min-h-[460px] lg:border-l lg:border-t-0">
+              <iframe
+                title="Prosira Adtech location at Patil Plaza, Swargate"
+                src="https://www.google.com/maps?q=308%2C%20Patil%20Plaza%2C%20Mitra%20Mandal%20Chowk%2C%20Swargate%2C%20Pune%20411009&output=embed"
+                className="h-full min-h-[380px] w-full border-0 lg:min-h-[460px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
             </div>
           </div>
-
-          
         </div>
       </section>
     </>

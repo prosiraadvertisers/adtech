@@ -1295,7 +1295,7 @@ export function MaritimeScrollExperience({
                         </span>
                       </div>
                       <div className="mt-1 flex items-center justify-between gap-1.5">
-                        <h4 className="min-w-0 break-words font-display text-sm font-semibold uppercase tracking-[0.03em] text-ink sm:text-base">
+                        <h4 className="min-w-0 break-words font-display text-sm font-semibold normal-case tracking-[0.03em] text-ink sm:text-base">
                           {platform.name}
                         </h4>
                         <Link
