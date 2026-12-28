@@ -83,7 +83,7 @@ export const homeData: HomePageData = {
       {
         index: "01",
         id: "doexim",
-        name: "Doexim.com",
+        name: "doexim.com",
         subtitle: "Digital Trade Marketplace",
         shortTitle: "DIGITAL TRADE\nMARKETPLACE",
         description:
@@ -96,7 +96,7 @@ export const homeData: HomePageData = {
       {
         index: "02",
         id: "doexim-expo",
-        name: "Doexim Expo",
+        name: "doexim expo",
         subtitle: "Business Exhibition Platform",
         shortTitle: "BUSINESS EXHIBITION\nPLATFORM",
         description:
@@ -109,7 +109,7 @@ export const homeData: HomePageData = {
       {
         index: "03",
         id: "doexim-network",
-        name: "Doexim Network",
+        name: "doexim network",
         subtitle: "Global Business Network",
         shortTitle: "GLOBAL BUSINESS\nNETWORK",
         description:
@@ -122,7 +122,7 @@ export const homeData: HomePageData = {
       {
         index: "04",
         id: "prosira-tech",
-        name: "Prosira Tech",
+        name: "prosira tech",
         subtitle: "Digital Innovation",
         shortTitle: "DIGITAL\nINNOVATION",
         description:

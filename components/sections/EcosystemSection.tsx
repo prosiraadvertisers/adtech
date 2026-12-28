@@ -190,14 +190,14 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
                   href={platformDestination(activePlatform.id)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-amberx-deep"
+                  className="font-mono text-[10px] font-semibold normal-case tracking-[0.14em] text-ink transition-colors hover:text-amberx-deep"
                 >
                   {activePlatform.name}
                 </a>
               ) : (
                 <Link
                   href="/"
-                  className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-amberx-deep"
+                  className="font-mono text-[10px] font-semibold normal-case tracking-[0.14em] text-ink transition-colors hover:text-amberx-deep"
                 >
                   {activePlatform.name}
                 </Link>
@@ -244,7 +244,7 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
                   </div>
 
                   <div className="mt-2.5 flex items-center justify-between gap-2">
-                    <h4 className="font-display text-base font-semibold uppercase tracking-[0.04em] text-ink">
+                    <h4 className="font-display text-base font-semibold normal-case tracking-[0.04em] text-ink">
                       {platform.name}
                     </h4>
                     <ArrowUpRight className="h-4 w-4 text-ink/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amberx-deep" />
