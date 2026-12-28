@@ -82,7 +82,7 @@ export function HeroSection({ data }: HeroSectionProps) {
         <div className="flex items-start justify-between gap-4 pt-2 sm:pt-4">
           <div className="mt-2 inline-flex items-center gap-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-ink/70 sm:text-[11px]">
             <span className="h-1.5 w-1.5 bg-amberx" />
-            <span>{data.eyebrow}</span>
+            {/* <span>{data.eyebrow}</span> */}
           </div>
         </div>
 

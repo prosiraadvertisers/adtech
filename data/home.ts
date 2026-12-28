@@ -8,7 +8,7 @@ export const homeData: HomePageData = {
   hero: {
     watermark: "PROSIRA",
     sideLabel: "DIGITAL\nTRADE ECOSYSTEM\nSERVICES",
-    eyebrow: "PROSIRA ADTECH PVT. LTD.",
+    // eyebrow: "PROSIRA ADTECH PVT. LTD.",
     headline: "TRADE, REIMAGINED.",
     subheadline: "Make Every Trade Connection Count.",
     paragraphs: [

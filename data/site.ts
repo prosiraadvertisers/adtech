@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
   contact: {
     email: "connect@prosira.in",
     phone: "7033773003",
-    address: "308, Patil Plaza,Mitra Mandal Chowk, Parvati Paytha,Swargate, Pune – 411009",
+    address: "308, Patil Plaza, Mitra Mandal Chowk, Parvati Paytha, Swargate, Pune – 411009, Maharashtra, India",
     cityCode: "IN · PNQ · 411009",
   },
   legalLinks: [

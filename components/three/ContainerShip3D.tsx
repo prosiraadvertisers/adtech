@@ -15,6 +15,8 @@ import * as THREE from "three";
 import { RotateCcw, ZoomIn, ZoomOut, Move3d, LockOpen } from "lucide-react";
 
 const MODEL_PATH = "/assets/model/container_ship.glb";
+const MIN_CAMERA_DISTANCE = 10.8;
+const DEFAULT_CAMERA_DISTANCE = 12.2;
 
 export interface ContainerShip3DProps {
   /** Optional heading target in degrees triggered by N/E/S/W compass buttons. */
@@ -105,15 +107,18 @@ function ShipLoaderOverlay() {
  * Loads the actual supplied GLB model, normalizes its scale/origin using Box3,
  * optimizes shadow/anisotropy settings, and centers it cleanly on the water plane.
  */
+
 function NormalizedShipModel() {
   const { scene } = useGLTF(MODEL_PATH);
   const { gl } = useThree();
 
   const normalizedScene = useMemo(() => {
     const clone = scene.clone(true);
+
     const isCoarsePointer =
       typeof window !== "undefined" &&
       window.matchMedia("(pointer: coarse)").matches;
+
     const maxAniso = Math.min(
       isCoarsePointer ? 2 : 4,
       gl.capabilities.getMaxAnisotropy(),
@@ -122,15 +127,18 @@ function NormalizedShipModel() {
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
+
         mesh.castShadow = true;
         mesh.receiveShadow = true;
 
         const applyTexOpt = (mat: THREE.Material) => {
           const std = mat as THREE.MeshStandardMaterial;
+
           if (std.map) std.map.anisotropy = maxAniso;
           if (std.normalMap) std.normalMap.anisotropy = maxAniso;
           if (std.roughnessMap) std.roughnessMap.anisotropy = maxAniso;
           if (std.metalnessMap) std.metalnessMap.anisotropy = maxAniso;
+
           std.needsUpdate = true;
         };
 
@@ -142,30 +150,37 @@ function NormalizedShipModel() {
       }
     });
 
-    // Measure exact world-space bounding box regardless of Sketchfab/FBX transforms
+    // Calculate original model bounds
+    clone.updateMatrixWorld(true);
+
     const box = new THREE.Box3().setFromObject(clone);
-    const size = new THREE.Vector3();
     const center = new THREE.Vector3();
-    box.getSize(size);
     box.getCenter(center);
 
-    // Scale longest horizontal/overall axis to ~6.2 world units for crisp balanced framing
-    const maxDim = Math.max(size.x, size.y, size.z, 0.001);
-    const scale = 6.2 / maxDim;
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const radius = Math.max(sphere.radius, 0.001);
+
+    // Increase visible ship size by approximately 30%
+    const baseScale = 1 / radius;
+    const scale = baseScale * 3.0;
+
     clone.scale.setScalar(scale);
 
-    // Re-center so model rotates cleanly around its exact hull midpoint
+    // Keep ship centered after scaling
     clone.position.set(
       -center.x * scale,
-      -box.min.y * scale - (size.y * scale) * 0.25,
+      -center.y * scale,
       -center.z * scale
     );
+
+    clone.updateMatrixWorld(true);
 
     return clone;
   }, [scene, gl]);
 
   return <primitive object={normalizedScene} />;
 }
+
 
 interface CameraRigProps {
   headingDeg?: number;
@@ -207,12 +222,19 @@ function CameraRig({
   // Responsive default camera distance so the entire ship fits comfortably across 320px–2560px
   const getDefaultDistance = (w = size.width, h = size.height) => {
     const aspect = w / Math.max(1, h);
-    if (aspect < 0.62) return 14.2;
-    if (w < 480 || aspect < 0.78) return 12.2;
-    if (w < 768 || aspect < 1.0) return 10.2;
-    if (w < 1100) return 8.6;
-    if (aspect > 2.0) return 7.2;
-    return 7.6;
+    const distance =
+      aspect < 0.62
+        ? 14.2
+        : w < 480 || aspect < 0.78
+          ? 12.2
+          : w < 768 || aspect < 1.0
+            ? 10.2
+            : w < 1100
+              ? 8.6
+              : aspect > 2.0
+                ? 7.2
+                : 7.6;
+    return Math.max(DEFAULT_CAMERA_DISTANCE, distance);
   };
 
   // Initial framing on mount / reset click
@@ -263,7 +285,10 @@ function CameraRig({
     const cur = desiredPosRef.current ? desiredPosRef.current.clone() : camera.position.clone();
     const curDist = Math.max(0.1, cur.length());
     const factor = zoomToken.dir < 0 ? 0.82 : 1.22;
-    const nextDist = Math.min(18.5, Math.max(3.2, curDist * factor));
+    const nextDist = Math.min(
+      18.5,
+      Math.max(MIN_CAMERA_DISTANCE, curDist * factor),
+    );
     desiredPosRef.current = cur.normalize().multiplyScalar(nextDist);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoomToken]);
@@ -318,7 +343,7 @@ function CameraRig({
       enablePan={false}
       rotateSpeed={0.78}
       zoomSpeed={0.85}
-      minDistance={3.2}
+      minDistance={MIN_CAMERA_DISTANCE}
       maxDistance={18.5}
       minPolarAngle={0.12}
       maxPolarAngle={Math.PI * 0.49}
@@ -438,7 +463,7 @@ export function ContainerShip3D({
           ? "pointer-events-auto cursor-grab active:cursor-grabbing"
           : "pointer-events-none"
       } ${className}`}
-      style={{ touchAction: controlsActive ? "none" : "pan-y" }}
+      style={{ touchAction: "pan-y" }}
       onDoubleClick={() => {
         if (controlsActive) setResetTrigger((n) => n + 1);
       }}
@@ -546,7 +571,7 @@ export function ContainerShip3D({
             zoomToken={effectiveZoom}
             onAzimuthChange={onAzimuthChange}
             enableRotate={controlsActive}
-            enableZoom={controlsActive && (allowWheelZoom || isCoarse)}
+            enableZoom={controlsActive && allowWheelZoom}
           />
         </Canvas>
         {contextLost && (

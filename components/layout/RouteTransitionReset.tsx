@@ -30,10 +30,6 @@ export function RouteTransitionReset() {
     prevPathRef.current = pathname;
 
     if (isRouteChange) {
-      // Kill any stale ScrollTriggers left from the previous page
-      ScrollTrigger.getAll().forEach((st) => st.kill(true));
-      ScrollTrigger.clearScrollMemory();
-
       if (!window.location.hash) {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       }
@@ -47,13 +43,13 @@ export function RouteTransitionReset() {
           const target = document.querySelector(window.location.hash);
           if (target) target.scrollIntoView({ behavior: "smooth" });
         }
-        ScrollTrigger.refresh(true);
+        if (ScrollTrigger.getAll().length > 0) ScrollTrigger.refresh(true);
       });
     });
 
     if (isInitialMount && document.fonts?.ready) {
       document.fonts.ready.then(() => {
-        ScrollTrigger.refresh(true);
+        if (ScrollTrigger.getAll().length > 0) ScrollTrigger.refresh(true);
       });
     }
 

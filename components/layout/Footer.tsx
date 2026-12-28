@@ -38,24 +38,40 @@ export function Footer({ config }: FooterProps) {
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Media & Collaborate */}
           <div className="min-w-0 lg:col-span-2 lg:col-start-6">
             <h3 className="mb-4 flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
               <span className="h-1.5 w-1.5 shrink-0 bg-amberx" />
-              Quick Links
+              Quick &amp; Links
             </h3>
             <ul className="space-y-2.5">
-              {config.quickLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="h-3 w-3 shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/media-collaborate"
+                  className="group inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>Media &amp; Collaborate</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/career"
+                  className="group inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>Career</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/our-team"
+                  className="group inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>Our Team</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -35,7 +35,8 @@ export interface HeroContent {
   watermark: string;
 
   sideLabel: string;
-  eyebrow: string;
+  eyebrow?: string;
+  // eyebrow: string;
   headline: string;
   subheadline: string;
   paragraphs: string[];

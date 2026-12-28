@@ -2,12 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
 import type { HomePageData } from "@/types/content";
 import { fetchPageApi } from "@/lib/api";
-import { MaritimeScrollExperience } from "@/components/three/MaritimeScrollExperience";
 import { ApproachSection } from "@/components/sections/ApproachSection";
 import { WhyProsiraSection } from "@/components/sections/WhyProsiraSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+
+const MaritimeScrollExperience = dynamic(
+  () =>
+    import("@/components/three/MaritimeScrollExperience").then(
+      (module) => module.MaritimeScrollExperience,
+    ),
+);
 
 interface HomePageClientProps {
   initialData: HomePageData;

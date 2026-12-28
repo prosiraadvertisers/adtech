@@ -54,6 +54,7 @@ export function MaritimeScrollExperience({
 }: MaritimeScrollExperienceProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const shipCompassRingRef = useRef<HTMLDivElement>(null);
 
   const heroOverlayRef = useRef<HTMLDivElement>(null);
   const shipOverlayRef = useRef<HTMLDivElement>(null);
@@ -80,6 +81,50 @@ export function MaritimeScrollExperience({
   const [activeEcoIdx, setActiveEcoIdx] = useState(0);
   const [webglFailed, setWebglFailed] = useState(false);
   const [shipRequested, setShipRequested] = useState(false);
+
+  useEffect(() => {
+    const handleRingWheel = (event: WheelEvent) => {
+      if (stageIndex !== 1 || event.ctrlKey || event.deltaY === 0) return;
+
+      const ring = shipCompassRingRef.current;
+      if (!ring) return;
+
+      const rect = ring.getBoundingClientRect();
+
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const radiusX = rect.width / 2;
+      const radiusY = rect.height / 2;
+
+      const dx = (event.clientX - centerX) / radiusX;
+      const dy = (event.clientY - centerY) / radiusY;
+
+      const isInsideRing = dx * dx + dy * dy <= 1;
+
+      if (!isInsideRing) return;
+
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      setShipZoomToken((prev) => ({
+        dir: event.deltaY > 0 ? 1 : -1,
+        seq: prev.seq + 1,
+      }));
+    };
+
+    window.addEventListener("wheel", handleRingWheel, {
+      passive: false,
+      capture: true,
+    });
+
+    return () => {
+      window.removeEventListener("wheel", handleRingWheel, true);
+    };
+  }, [stageIndex]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -880,7 +925,7 @@ export function MaritimeScrollExperience({
 
             <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="mt-1 sm:mt-2">
-                <SectionEyebrow label={hero.eyebrow} />
+                {hero.eyebrow && <SectionEyebrow label={hero.eyebrow} />}
               </div>
             </div>
 
@@ -921,8 +966,8 @@ export function MaritimeScrollExperience({
             <div className="relative z-10 mt-auto flex w-full flex-wrap items-end justify-between gap-2 border-t border-ink/12 pt-2.5 sm:pt-3 lg:pt-4">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink sm:text-[10px] sm:tracking-[0.16em]">
                 <span className="!cursor-default pointer-events-none">
-                  DIGITAL TRADE <span className="mx-1 text-amberx">|</span> GLOBAL
-                  CONNECTIVITY{" "}
+                  DIGITAL TRADE <span className="mx-1 text-amberx">|</span>{" "}
+                  GLOBAL CONNECTIVITY{" "}
                   <span className="hidden sm:inline">
                     <span className="mx-1 text-amberx">|</span> EXIM TECH
                   </span>
@@ -933,7 +978,7 @@ export function MaritimeScrollExperience({
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amberx" />
                 Scroll
               </span>
-            </div>  
+            </div>
           </div>
         </div>
 
@@ -1002,7 +1047,12 @@ export function MaritimeScrollExperience({
               </h2>
 
               {/* Responsive compass ring framing the centered interactive 3D ship */}
-              <div className="pointer-events-none relative mx-auto hidden h-[240px] w-[240px] md:block lg:h-[360px] lg:w-[360px] xl:h-[420px] xl:w-[420px]">
+
+              <div
+                ref={shipCompassRingRef}
+                className="pointer-events-none relative mx-auto h-[200px] w-[200px] sm:h-[240px] sm:w-[240px] md:h-[300px] md:w-[300px] lg:h-[360px] lg:w-[360px] xl:h-[420px] xl:w-[420px]"
+              >
+                {" "}
                 {philosophy.bearings.map((b) => {
                   const pos: Record<"N" | "E" | "S" | "W", string> = {
                     N: "left-1/2 top-0 -translate-x-1/2",
