@@ -196,7 +196,7 @@ export interface ContactPageData {
   cityCode: string;
   businessHours: string;
   inquiryTypes: string[];
-  coordinates: string;
+  // coordinates: string;
 }
 
 export interface ContactSubmission {

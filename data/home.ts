@@ -70,7 +70,7 @@ export const homeData: HomePageData = {
 
   ecosystem: {
     displayTitle: ["OUR", "ECOSYSTEM"],
-    watermarkYear: "2026",
+    watermarkYear: "2027",
     code: "BRG",
     eyebrow: "THE CONNECTED EXIM ECOSYSTEM",
     headline: "ONE VISION.",

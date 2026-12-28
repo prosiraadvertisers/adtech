@@ -92,14 +92,14 @@ export function ContactPageClient({ initialData }: ContactPageClientProps) {
                   </div>
                 </li>
                 <li className="flex min-w-0 items-start gap-3">
-                  <Compass className="mt-0.5 h-4 w-4 shrink-0 text-amberx-deep" />
+                  {/* <Compass className="mt-0.5 h-4 w-4 shrink-0 text-amberx-deep" /> */}
                   <div className="min-w-0">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-ink/50">
+                    {/* <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-ink/50">
                       Coordinates
                     </span>
                     <span className="break-words font-mono text-xs text-ink">
                       {data.coordinates}
-                    </span>
+                    </span> */}
                   </div>
                 </li>
               </ul>

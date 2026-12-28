@@ -14,7 +14,7 @@ export const aboutData: AboutPageData = {
     { value: "04", label: "CONNECTED PLATFORMS", sub: "Unified EXIM Ecosystem" },
     { value: "06", label: "CORE CAPABILITIES", sub: "Trade & Digital Tech" },
     { value: "360°", label: "GLOBAL PERSPECTIVE", sub: "Cross-Border Focus" },
-    { value: "2026", label: "DIGITAL ROADMAP", sub: "Next-Gen Trade Network" },
+    { value: "2027", label: "DIGITAL ROADMAP", sub: "Next-Gen Trade Network" },
   ],
   finalCta: homeData.finalCta,
 };

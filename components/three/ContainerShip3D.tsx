@@ -111,7 +111,13 @@ function NormalizedShipModel() {
 
   const normalizedScene = useMemo(() => {
     const clone = scene.clone(true);
-    const maxAniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
+    const isCoarsePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches;
+    const maxAniso = Math.min(
+      isCoarsePointer ? 2 : 4,
+      gl.capabilities.getMaxAnisotropy(),
+    );
 
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
@@ -196,6 +202,7 @@ function CameraRig({
   const lastDegRef = useRef<number | null>(null);
   const tmpVecRef = useRef(new THREE.Vector3());
   const originRef = useRef(new THREE.Vector3(0, 0, 0));
+  const { invalidate } = useThree();
 
   // Responsive default camera distance so the entire ship fits comfortably across 320px–2560px
   const getDefaultDistance = (w = size.width, h = size.height) => {
@@ -273,6 +280,8 @@ function CameraRig({
       controls.update();
       if (camera.position.distanceTo(desiredPosRef.current) < 0.06) {
         desiredPosRef.current = null;
+      } else {
+        invalidate();
       }
     }
 
@@ -350,6 +359,11 @@ export function ContainerShip3D({
   const [contextLost, setContextLost] = useState(false);
   const [isCoarse, setIsCoarse] = useState(false);
   const [touchOrbitEnabled, setTouchOrbitEnabled] = useState(false);
+  const contextListenersRef = useRef<{
+    canvas: HTMLCanvasElement;
+    lost: EventListener;
+    restored: EventListener;
+  } | null>(null);
 
   const effectiveReset = resetTrigger + externalResetTrigger;
   const effectiveZoom =
@@ -368,6 +382,18 @@ export function ContainerShip3D({
       context.getExtension("WEBGL_lose_context")?.loseContext();
     }
     setWebglAvailable(context !== null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      const listeners = contextListenersRef.current;
+      if (!listeners) return;
+      listeners.canvas.removeEventListener("webglcontextlost", listeners.lost);
+      listeners.canvas.removeEventListener(
+        "webglcontextrestored",
+        listeners.restored,
+      );
+    };
   }, []);
 
   useEffect(() => {
@@ -390,7 +416,7 @@ export function ContainerShip3D({
     externalTouchOrbit !== undefined ? externalTouchOrbit : touchOrbitEnabled;
   const controlsActive = interactive && (!isCoarse || effectiveTouchOrbit);
 
-  if (!webglAvailable || contextLost) {
+  if (!webglAvailable) {
     return (
       <div className={`flex h-full w-full items-center justify-center ${className}`}>
         <img
@@ -421,8 +447,9 @@ export function ContainerShip3D({
         <ShipLoaderOverlay />
 
         <Canvas
+          frameloop="demand"
           shadows
-          dpr={[1, 2]}
+          dpr={[1, 1.5]}
           camera={{ fov: 38, near: 0.1, far: 100, position: [4.6, 4.1, 4.6] }}
           gl={{
             antialias: true,
@@ -437,7 +464,18 @@ export function ContainerShip3D({
               e.preventDefault();
               setContextLost(true);
             };
+            const handleRestored = () => setContextLost(false);
+            contextListenersRef.current = {
+              canvas,
+              lost: handleLost,
+              restored: handleRestored,
+            };
             canvas.addEventListener("webglcontextlost", handleLost, false);
+            canvas.addEventListener(
+              "webglcontextrestored",
+              handleRestored,
+              false,
+            );
           }}
         >
           {/* Architectural studio daylight rig matching Prosira #E5E7E9 aesthetic */}
@@ -511,6 +549,18 @@ export function ContainerShip3D({
             enableZoom={controlsActive && (allowWheelZoom || isCoarse)}
           />
         </Canvas>
+        {contextLost && (
+          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-canvas/90 p-6 text-center">
+            <img
+              src="/assets/ship.png"
+              alt="Cargo container ship"
+              className="max-h-[65%] w-auto object-contain"
+            />
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+              Restoring interactive 3D view
+            </p>
+          </div>
+        )}
       </ModelErrorBoundary>
 
       {/* Subtle interactive controls: Zoom +/-, Reset, and touch scroll-safety toggle */}

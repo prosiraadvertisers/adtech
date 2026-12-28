@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   tagline: "Building Digital Connections for Global Trade.",
   description:
     "We are focused on developing digital platforms, technology solutions and business networks that connect the global EXIM ecosystem.",
-  year: "2026",
+  year: "2027",
   navLeft: [
     
   ],
@@ -45,12 +45,12 @@ export const siteConfig: SiteConfig = {
   contact: {
     email: "connect@prosira.in",
     phone: "7033773003",
-    address: "3rd Floor, 308, Patil Plaza, Swargate, Pune – 411037",
-    cityCode: "IN · PNQ · 411037",
+    address: "308, Patil Plaza,Mitra Mandal Chowk, Parvati Paytha,Swargate, Pune – 411009",
+    cityCode: "IN · PNQ · 411009",
   },
   legalLinks: [
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
   ],
-  copyright: "© 2026 Prosira Adtech Pvt. Ltd. All Rights Reserved.",
+  copyright: "© 2027 Prosira Adtech Pvt. Ltd. All Rights Reserved.",
 };

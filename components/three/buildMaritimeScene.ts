@@ -150,7 +150,9 @@ export function buildMaritimeScene(canvas: HTMLCanvasElement): MaritimeSceneHand
     alpha: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const maxPixelRatio = isCoarsePointer ? 1 : 1.5;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -175,7 +177,10 @@ export function buildMaritimeScene(canvas: HTMLCanvasElement): MaritimeSceneHand
   scene.add(rimLight);
 
   const loader = new THREE.TextureLoader();
-  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const maxAniso = Math.min(
+    isCoarsePointer ? 2 : 4,
+    renderer.capabilities.getMaxAnisotropy(),
+  );
   const loadAssetTex = (path: string) => {
     const tex = loader.load(path);
     tex.colorSpace = THREE.SRGBColorSpace;

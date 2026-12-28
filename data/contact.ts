@@ -13,7 +13,7 @@ export const contactData: ContactPageData = {
   address: siteConfig.contact.address,
   cityCode: siteConfig.contact.cityCode,
   businessHours: "Mon – Sat · 09:30 AM – 06:30 PM IST",
-  coordinates: "18.5018° N, 73.8636° E",
+  // coordinates: "18.5018° N, 73.8636° E",
   inquiryTypes: [
     "General Inquiry",
     "doexim Marketplace",

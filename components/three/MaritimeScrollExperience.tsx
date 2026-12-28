@@ -79,6 +79,7 @@ export function MaritimeScrollExperience({
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
   const [activeEcoIdx, setActiveEcoIdx] = useState(0);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [shipRequested, setShipRequested] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -118,6 +119,9 @@ export function MaritimeScrollExperience({
     const canvas = canvasRef.current;
     const track = trackRef.current;
     if (!canvas || !track) return;
+    const maxPixelRatio = window.matchMedia("(pointer: coarse)").matches
+      ? 1
+      : 1.5;
 
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -185,7 +189,9 @@ export function MaritimeScrollExperience({
       const h = canvas.clientHeight || window.innerHeight;
       camera.aspect = w / Math.max(1, h);
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, maxPixelRatio),
+      );
       renderer.setSize(w, h, false);
 
       const fovRad = (camera.fov * Math.PI) / 180;
@@ -456,6 +462,7 @@ export function MaritimeScrollExperience({
             if (nextStage !== lastStage) {
               lastStage = nextStage;
               setStageIndex(nextStage);
+              if (nextStage === 1) setShipRequested(true);
             }
             const pct = Math.round(self.progress * 100);
             if (pct !== lastPct) {
@@ -667,20 +674,52 @@ export function MaritimeScrollExperience({
         const initStage: 0 | 1 | 2 = initP < 0.34 ? 0 : initP < 0.66 ? 1 : 2;
         lastStage = initStage;
         setStageIndex(initStage);
+        if (initStage === 1) setShipRequested(true);
         setScrollPct(Math.round(initP * 100));
       }
     }, track);
 
     let rafId = 0;
+    let isTrackVisible = true;
+    let isPageVisible = !document.hidden;
     const t0 = performance.now();
     const loop = (now: number) => {
+      if (!isTrackVisible || !isPageVisible) {
+        rafId = 0;
+        return;
+      }
       renderFrame((now - t0) * 0.001);
       rafId = window.requestAnimationFrame(loop);
     };
-    rafId = window.requestAnimationFrame(loop);
+    const startLoop = () => {
+      if (rafId === 0 && isTrackVisible && isPageVisible) {
+        rafId = window.requestAnimationFrame(loop);
+      }
+    };
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isTrackVisible = entry.isIntersecting;
+      if (isTrackVisible) startLoop();
+      else if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    });
+    visibilityObserver.observe(track);
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) startLoop();
+      else if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    startLoop();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       canvas.removeEventListener("webglcontextlost", handleContextLost, false);
       ro.disconnect();
       ctx.revert();
@@ -905,17 +944,19 @@ export function MaritimeScrollExperience({
         >
           {/* Full-stage interactive React Three Fiber GLB ship viewer (replaces 2D ship.png!) */}
           <div className="absolute inset-0 z-0">
-            <ContainerShip3D
-              headingDeg={shipHeadingTarget}
-              headingTrigger={shipHeadingTrigger}
-              externalZoomToken={shipZoomToken}
-              externalResetTrigger={shipResetTrigger}
-              externalTouchOrbit={shipTouchOrbit}
-              showControls={false}
-              onAzimuthChange={handleShipAzimuth}
-              interactive={stageIndex === 1}
-              allowWheelZoom={false}
-            />
+            {shipRequested && (
+              <ContainerShip3D
+                headingDeg={shipHeadingTarget}
+                headingTrigger={shipHeadingTrigger}
+                externalZoomToken={shipZoomToken}
+                externalResetTrigger={shipResetTrigger}
+                externalTouchOrbit={shipTouchOrbit}
+                showControls={false}
+                onAzimuthChange={handleShipAzimuth}
+                interactive={stageIndex === 1}
+                allowWheelZoom={false}
+              />
+            )}
           </div>
 
           <div className="pointer-events-none relative z-10 mx-auto flex h-full w-full max-w-[1600px] flex-col justify-between px-4 pb-4 pt-20 sm:px-8 sm:pb-7 sm:pt-24 lg:px-12 lg:pb-10">

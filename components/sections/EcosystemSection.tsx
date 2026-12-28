@@ -45,9 +45,17 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
+    const section = sectionRef.current;
+    if (!section) return;
     let raf = 0;
+    let isVisible = false;
+    let isPageVisible = !document.hidden;
     let last = performance.now();
     const loop = (now: number) => {
+      if (!isVisible || !isPageVisible) {
+        raf = 0;
+        return;
+      }
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       autoSpinDegRef.current = (autoSpinDegRef.current + dt * 4.6) % 360;
@@ -59,8 +67,34 @@ export function EcosystemSection({ data }: EcosystemSectionProps) {
       }
       raf = window.requestAnimationFrame(loop);
     };
-    raf = window.requestAnimationFrame(loop);
-    return () => window.cancelAnimationFrame(raf);
+    const startLoop = () => {
+      if (raf === 0 && isVisible && isPageVisible) {
+        raf = window.requestAnimationFrame(loop);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) startLoop();
+      else if (raf !== 0) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    observer.observe(section);
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) startLoop();
+      else if (raf !== 0) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      if (raf !== 0) window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   const cyclePlatform = () => {

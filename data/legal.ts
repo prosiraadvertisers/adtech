@@ -4,7 +4,7 @@ export const privacyData: LegalPageData = {
   eyebrow: "LEGAL DOCUMENTATION",
   code: "PRV",
   title: "Privacy Policy",
-  updatedAt: "December 2026",
+  updatedAt: "December 2027",
   intro:
     "Prosira Adtech Pvt. Ltd. respects your privacy and is committed to protecting the business and personal information you share while exploring our digital trade ecosystem.",
   sections: [
@@ -35,7 +35,7 @@ export const privacyData: LegalPageData = {
       index: "04",
       heading: "Contact Our Team",
       body: [
-        "For privacy-related requests, updates, or deletion inquiries, contact us at connect@prosira.in or write to 3rd Floor, 308, Patil Plaza, Swargate, Pune – 411037.",
+        "For privacy-related requests, updates, or deletion inquiries, contact us at connect@prosira.in or write to 3rd Floor, 308, Patil Plaza, Swargate, Pune – 411009.",
       ],
     },
   ],
@@ -45,7 +45,7 @@ export const termsData: LegalPageData = {
   eyebrow: "LEGAL DOCUMENTATION",
   code: "TRM",
   title: "Terms & Conditions",
-  updatedAt: "December 2026",
+  updatedAt: "December 2027",
   intro:
     "By accessing this website and exploring the digital initiatives of Prosira Adtech Pvt. Ltd., you agree to the following terms governing site usage, content ownership, and platform communications.",
   sections: [
