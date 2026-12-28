@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { ChevronDown, ChevronUp, Linkedin } from "lucide-react";
 import { useState } from "react";
@@ -14,7 +12,7 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
 
   return (
     <article className="team-member-card flex min-w-0 flex-col items-center gap-6 border-2 border-ink/12 bg-white/70 p-5 sm:p-6 lg:flex-row lg:gap-8 lg:p-8">
-      <div className="flex aspect-[4/5] w-full max-w-[280px] shrink-0 items-end justify-center overflow-hidden rounded-sm bg-black lg:w-[280px]">
+      <div className="flex aspect-[4/5] w-full max-w-[280px] shrink-0 items-end justify-center overflow-hidden rounded-sm bg-gray-200 lg:w-[280px]">
         <Image
           src={member.image}
           alt={member.name}

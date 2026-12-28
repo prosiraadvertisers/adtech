@@ -10,7 +10,7 @@ interface ConnectPageClientProps {
 const pageContent = {
   media: {
     eyebrow: "Media & Collaborate",
-    code: "CONNECT",
+    code: "CNT",
     watermark: "PARTNERS",
     headline: "Media & Collaborate",
     intro:
@@ -22,7 +22,7 @@ const pageContent = {
   },
   career: {
     eyebrow: "Build With Prosira",
-    code: "CAREER",
+    code: "CRE",
     watermark: "GROW",
     headline: "Career",
     intro:

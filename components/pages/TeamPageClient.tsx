@@ -48,7 +48,7 @@ export function TeamPageClient({ members }: TeamPageClientProps) {
     <>
       <PageHeaderBanner
         eyebrow="The People Behind Prosira"
-        code="TEAM"
+        code="TEM"
         watermark="PEOPLE"
         headline="Our Team"
         intro="Meet the people building connections across the global trade ecosystem."

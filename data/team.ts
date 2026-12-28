@@ -90,15 +90,7 @@ export const teamMembers: TeamMember[] = [
     image: "/team/Shaurya.png",
     linkedin: "https://www.linkedin.com/in/11shourya-shinde/",
   },
-  {
-    id: "team-member-10",
-    name: "Mandar Kadu",
-    designation: "Graphic Designer",
-    description: "Creating impactful visual designs that strengthen brand identity and elevate marketing campaigns.",
-    expandedDescription: "Mandar specializes in graphic design, brand identity, social media creatives, advertising visuals, and marketing collaterals. He transforms creative ideas into visually engaging designs that communicate brand messages effectively, maintain visual consistency, and capture audience attention across digital and print platforms.",
-    image: "/team/mandar.webp",
-    linkedin: "https://www.linkedin.com/in/mandar-kadu-deshmukh-b54581157/",
-  },
+  
   {
     id: "team-member-11",
     name: "Yojan Bendale",
